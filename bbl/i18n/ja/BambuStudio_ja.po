@@ -1085,7 +1085,7 @@ msgstr "コネクタがカット輪郭の外にあります。"
 msgid "connector is out of object"
 msgstr "コネクタがオブジェクトの外にあります。"
 
-msgid "connectors is out of object"
+msgid "connectors are out of object"
 msgstr "コネクタはオブジェクトの表面に配置する必要があります。"
 
 msgid "Some connectors are overlapped"
@@ -1273,13 +1273,13 @@ msgstr ""
 "フィーチャー1がリセットされ、\n"
 "フィーチャー2がフィーチャー1になりました。"
 
-msgid "Warning:please select Plane's feature."
+msgid "Warning: Please select a Plane feature."
 msgstr "警告: 平面のフィーチャーを選択してください。"
 
-msgid "Warning:please select Point's or Circle's feature."
+msgid "Warning: Please select a Point or Circle feature."
 msgstr "警告: 点または円のフィーチャーを選択してください。"
 
-msgid "Warning:please select two different mesh."
+msgid "Warning: Please select two different meshes."
 msgstr "警告: 2つの異なるメッシュを選択してください。"
 
 msgid "Copy to clipboard"
@@ -1527,31 +1527,31 @@ msgstr "埋め込み深さ"
 msgid "Text Gap"
 msgstr "テキストギャップ"
 
-msgid "Warning:There is a mirror in the text matrix, and dragging it will completely regenerate it."
+msgid "Warning: There is a mirror in the text matrix, and dragging it will completely regenerate it."
 msgstr "警告：テキストマトリックス内にミラーが含まれています。これをドラッグすると、マトリックス全体が再生成されます。"
 
-msgid "Warning:Due to font upgrades,previous font may not necessarily be replaced successfully, and recommend you to modify the font."
+msgid "Warning: Due to font upgrades, previous font may not necessarily be replaced successfully. Please modify the font."
 msgstr "警告：フォントのアップグレードのため、以前のフォントが正常に置き換えられるとは限らないので、フォントを変更することをお勧めします。"
 
-msgid "Warning:create text fail."
+msgid "Warning: Text creation failed."
 msgstr "警告: テキストの作成に失敗しました。"
 
-msgid "Warning:text normal is error."
+msgid "Warning: Text normal has an error."
 msgstr "警告: テキストの標準にエラーがあります。"
 
-msgid "Warning:text normal has been reset."
+msgid "Warning: Text normal has been reset."
 msgstr "警告: テキストの標準がリセットされました。"
 
-msgid "Warning:current text spacing is not very reasonable. If you continue editing, a more reasonable text spacing will be generated."
+msgid "Warning: Current text spacing is not optimal. If you continue editing, a more reasonable text spacing will be generated."
 msgstr "警告：現在の文字間隔は最適ではありません。編集を続けると、より適切な文字間隔が自動的に調整されます。"
 
-msgid "Warning:old matrix has at least two parameters: mirroring, scaling, and rotation. If you continue editing, it may not be correct. Please dragging text or cancel using current pose, save and reedit again."
+msgid "Warning: Old matrix has at least two parameters: mirroring, scaling, and rotation. If you continue editing, it may not be correct. Please drag the text or cancel the current pose, save and reedit again."
 msgstr "警告: 古いマトリックスには少なくとも2つのパラメータ（反転、スケーリング、回転）が含まれています。編集を続けると、正しくない可能性があります。テキストをドラッグするか、現在のポーズをキャンセルして保存後、再編集してください。"
 
-msgid "Error:Detecting an incorrect mesh id or an unknown error, regenerating text may result in incorrect outcomes.Please drag text,save it then reedit it again."
+msgid "Error: Detecting an incorrect mesh id or an unknown error, regenerating text may result in incorrect outcomes. Please drag text, save it then reedit it again."
 msgstr "エラー: 不正なメッシュIDの検出または不明なエラーが発生しました。テキストを再生成すると、正しく処理されない可能性があります。テキストをドラッグし、保存してから再編集してください。"
 
-msgid "Warning:Due to functional upgrade, rotation information cannot be restored. Please drag or modify text,save it and reedit it will ok."
+msgid "Warning: Due to functional upgrade, rotation information cannot be restored. Please drag or modify text, save it and reedit it to fix the issue."
 msgstr "警告: 機能のアップグレードにより、回転情報は復元できません。テキストをドラッグまたは変更し、保存後に再編集すれば問題ありません。"
 
 msgid "Detected that text did not adhere to mesh surface. Please manually drag yellow square to mesh surface that needs to be adhered."
@@ -1769,7 +1769,7 @@ msgstr "エンボス形状にSVGファイルが不足しています"
 msgid "Missing data of svg file"
 msgstr "SVGファイルのデータが不足しています"
 
-msgid "Tip:If you want to place svg file on another part surface,you should select part first, and then drag svg file to the part surface."
+msgid "Tip: If you want to place an SVG file on another part surface, select the part first, then drag the SVG file to the part surface."
 msgstr "ヒント：svgファイルを他の部品表面に配置したい場合は、まず部品を選択してから、svgファイルを部品表面にドラッグしてください。"
 
 #. TRN - Preview of filename after clear local filepath.
@@ -3806,7 +3806,7 @@ msgstr "フィラメント情報を自動更新しません、手動で入力で
 msgid "Power on update"
 msgstr "起動時に更新"
 
-msgid "The AMS will automatically read the information of inserted filament on start-up. It will take about 1 minute.The reading process will roll filament spools."
+msgid "The AMS will automatically read the information of inserted filament on start-up. It will take about 1 minute. The reading process will roll filament spools."
 msgstr "起動時、フィラメント情報を自動的に読込みます（60秒ほどかかります）　注意：読込み時に、スプールが回転します。"
 
 msgid "The AMS will not automatically read information from inserted filament during startup and will continue to use the information recorded before the last shutdown."
@@ -4046,7 +4046,7 @@ msgstr ""
 "デフォルト値にリセットします。"
 
 #, c-format, boost-format
-msgid "Current chamber temperature is higher than the material's safe temperature,it may result in material softening and clogging.The maximum safe temperature for the material is %d"
+msgid "Current chamber temperature is higher than the material's safe temperature, it may result in material softening and clogging. The maximum safe temperature for the material is %d"
 msgstr "現在のチャンバー温度は材料の安全温度を超えています。これにより、材料が軟化し、ノズルが詰まる可能性があります。この材料の最大安全温度は %d です。"
 
 msgid ""
@@ -4330,10 +4330,10 @@ msgstr "一時停止（1層目のエラー）"
 msgid "Pause (nozzle clog)"
 msgstr "一時停止 (ノズル詰まり)"
 
-msgid "Measuring motion percision"
+msgid "Measuring motion precision"
 msgstr "動作精度の測定"
 
-msgid "Enhancing motion percision"
+msgid "Enhancing motion precision"
 msgstr "動作精度の向上"
 
 msgid "Measure motion accuracy"
@@ -4479,7 +4479,7 @@ msgstr "AMS内の温度が高すぎるため、フィラメントが軟化する
 msgid "The current chamber temperature or the target chamber temperature exceeds 45℃.In order to avoid extruder clogging,low temperature filament(PLA/PETG/TPU) is not allowed to be loaded."
 msgstr "現在のチャンバー温度または目標チャンバー温度が45℃を超えています。押出機の目詰まりを避けるため、低温フィラメント（PLA/PETG/TPU）は装填できません。"
 
-msgid "Low temperature filament(PLA/PETG/TPU) is loaded in the extruder.In order to avoid extruder clogging,it is not allowed to set the chamber temperature."
+msgid "Low temperature filament (PLA/PETG/TPU) is loaded in the extruder. In order to avoid extruder clogging, it is not allowed to set the chamber temperature."
 msgstr "低温フィラメント（PLA/PETG/TPU）がエクストルーダーにロードされています。エクストルーダーの詰まりを避けるため、チャンバー温度の設定は許可されていません。"
 
 msgid "When you set the chamber temperature below 40℃, the chamber temperature control will not be activated. And the target chamber temperature will automatically be set to 0℃."
@@ -5940,7 +5940,7 @@ msgstr "プリンターは現在ダウンロード中です。終了後、再度
 msgid "Printer camera is malfunctioning."
 msgstr "プリンタのカメラが正常に動作していません。"
 
-msgid "Problem occured. Please update the printer firmware and try again."
+msgid "Problem occurred. Please update the printer firmware and try again."
 msgstr "問題が発生しました。プリンタのファームウェアを更新し、再試行してください。"
 
 msgid "LAN Only Liveview is off. Please turn on the liveview on printer screen."
@@ -8357,7 +8357,7 @@ msgstr "2Dウィンドウの中心ではなく、3Dビューのマウスポイ�
 msgid "Always show shells in preview"
 msgstr "常にシェルをプレビュー表示"
 
-msgid "Always show shells or not in preview view tab.If change value,you should reslice."
+msgid "Always show shells or not in preview view tab. If you change this value, you should reslice."
 msgstr "プレビュー画面でシェルの表示を切り替えます。値を変更すると、再スライスが必要になります。"
 
 msgid "Import a single SVG and split it"
@@ -8985,7 +8985,7 @@ msgstr "フィラメントがAMSスロットのフィラメントと一致して
 msgid "The selected printer (%s) is incompatible with the print file configuration (%s). Please adjust the printer preset in the prepare page or choose a compatible printer on this page."
 msgstr "選択されたプリンタ(%s)は、印刷ファイル設定(%s)と互換性がありません。準備ページでプリンタのプリセットを調整するか、このページで互換性のあるプリンタを選択してください。"
 
-msgid "When enable spiral vase mode, machines with I3 structure will not generate timelapse videos."
+msgid "When enabling spiral vase mode, machines with I3 structure will not generate timelapse videos."
 msgstr "スパイラルベースモードが有効な場合、I3構造のマシンではタイムラプス動画が生成されません。"
 
 msgid "The current printer does not support timelapse in Traditional Mode when printing By-Object."

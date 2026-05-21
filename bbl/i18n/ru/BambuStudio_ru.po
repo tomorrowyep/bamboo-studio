@@ -1106,7 +1106,7 @@ msgstr " соединения выходят за контур модели."
 msgid "connector is out of object"
 msgstr " соединение находится за пределами модели."
 
-msgid "connectors is out of object"
+msgid "connectors are out of object"
 msgstr " соединения находятся за пределами модели."
 
 msgid "Some connectors are overlapped"
@@ -1297,13 +1297,13 @@ msgstr ""
 "Выбор элемента 1 отменён, \n"
 "элемент 2 стал элементом 1."
 
-msgid "Warning:please select Plane's feature."
+msgid "Warning: Please select a Plane feature."
 msgstr "Внимание: выберите плоскость."
 
-msgid "Warning:please select Point's or Circle's feature."
+msgid "Warning: Please select a Point or Circle feature."
 msgstr "Внимание: выберите точку или окружность."
 
-msgid "Warning:please select two different mesh."
+msgid "Warning: Please select two different meshes."
 msgstr "Внимание: выберите требуемый элемент на втором объекте."
 
 msgid "Copy to clipboard"
@@ -1556,33 +1556,33 @@ msgstr ""
 "Межбуквенный \n"
 "интервал"
 
-msgid "Warning:There is a mirror in the text matrix, and dragging it will completely regenerate it."
+msgid "Warning: There is a mirror in the text matrix, and dragging it will completely regenerate it."
 msgstr ""
 
-msgid "Warning:Due to font upgrades,previous font may not necessarily be replaced successfully, and recommend you to modify the font."
+msgid "Warning: Due to font upgrades, previous font may not necessarily be replaced successfully. Please modify the font."
 msgstr ""
 
-msgid "Warning:create text fail."
+msgid "Warning: Text creation failed."
 msgstr "Внимание: не удалось создать текст."
 
 # ??? неправильный вектор нормали текста.
-msgid "Warning:text normal is error."
+msgid "Warning: Text normal has an error."
 msgstr "Внимание: неправильная ориентация текста."
 
 # ??? Вектор нормали текста сброшен, Настройки направления текста относительно модели были сброшены
-msgid "Warning:text normal has been reset."
+msgid "Warning: Text normal has been reset."
 msgstr "Внимание: ориентация текста сброшена."
 
-msgid "Warning:current text spacing is not very reasonable. If you continue editing, a more reasonable text spacing will be generated."
+msgid "Warning: Current text spacing is not optimal. If you continue editing, a more reasonable text spacing will be generated."
 msgstr ""
 
-msgid "Warning:old matrix has at least two parameters: mirroring, scaling, and rotation. If you continue editing, it may not be correct. Please dragging text or cancel using current pose, save and reedit again."
+msgid "Warning: Old matrix has at least two parameters: mirroring, scaling, and rotation. If you continue editing, it may not be correct. Please drag the text or cancel the current pose, save and reedit again."
 msgstr ""
 
-msgid "Error:Detecting an incorrect mesh id or an unknown error, regenerating text may result in incorrect outcomes.Please drag text,save it then reedit it again."
+msgid "Error: Detecting an incorrect mesh id or an unknown error, regenerating text may result in incorrect outcomes. Please drag text, save it then reedit it again."
 msgstr ""
 
-msgid "Warning:Due to functional upgrade, rotation information cannot be restored. Please drag or modify text,save it and reedit it will ok."
+msgid "Warning: Due to functional upgrade, rotation information cannot be restored. Please drag or modify text, save it and reedit it to fix the issue."
 msgstr ""
 
 msgid "Detected that text did not adhere to mesh surface. Please manually drag yellow square to mesh surface that needs to be adhered."
@@ -1802,7 +1802,7 @@ msgstr "Отсутствует svg файл для рельефа."
 msgid "Missing data of svg file"
 msgstr "Отсутствуют данные svg файла"
 
-msgid "Tip:If you want to place svg file on another part surface,you should select part first, and then drag svg file to the part surface."
+msgid "Tip: If you want to place an SVG file on another part surface, select the part first, then drag the SVG file to the part surface."
 msgstr "Совет: если вы хотите поместить svg файл на другую поверхность детали, сначала выберите деталь, а затем перетащите svg файл на поверхность детали."
 
 #. TRN - Preview of filename after clear local filepath.
@@ -3896,7 +3896,7 @@ msgid "Power on update"
 msgstr "Обновлять данные при включении принтера"
 
 # ??? было При включении принтера АСПП будет автоматически считывать информацию о вставленных материалах. Это занимает около одной минуты. В процессе считывания информации о материале катушка вращается.
-msgid "The AMS will automatically read the information of inserted filament on start-up. It will take about 1 minute.The reading process will roll filament spools."
+msgid "The AMS will automatically read the information of inserted filament on start-up. It will take about 1 minute. The reading process will roll filament spools."
 msgstr "АСПП будет автоматически считывать информацию о вставленных материалах при включении принтера. Это занимает около одной минуты. В процессе считывания информации о материале катушка вращается."
 
 # ??? было При каждом включении принтера, считывание информации о вставленных материалах АСПП будет отключено. Будет использоваться информация, полученная перед последним выключением.
@@ -4135,7 +4135,7 @@ msgid ""
 msgstr ""
 
 #, c-format, boost-format
-msgid "Current chamber temperature is higher than the material's safe temperature,it may result in material softening and clogging.The maximum safe temperature for the material is %d"
+msgid "Current chamber temperature is higher than the material's safe temperature, it may result in material softening and clogging. The maximum safe temperature for the material is %d"
 msgstr "Текущая температура внутри термокамеры превышает безопасную температуру для этого материала, что может привести к размягчению материала или засорению экструдера. Безопасная температура текущего материала составляет %d."
 
 msgid ""
@@ -4407,10 +4407,10 @@ msgstr ""
 msgid "Pause (nozzle clog)"
 msgstr ""
 
-msgid "Measuring motion percision"
+msgid "Measuring motion precision"
 msgstr ""
 
-msgid "Enhancing motion percision"
+msgid "Enhancing motion precision"
 msgstr ""
 
 msgid "Measure motion accuracy"
@@ -4558,7 +4558,7 @@ msgid "The current chamber temperature or the target chamber temperature exceeds
 msgstr "Текущая температура или целевая температура внутри термокамеры превышает 45℃. Чтобы избежать засорения экструдера, запрещается загрузка низкотемпературной печатной нити (PLA/PETG/TPU)."
 
 # ??? не разрешается включать нагрев температуры
-msgid "Low temperature filament(PLA/PETG/TPU) is loaded in the extruder.In order to avoid extruder clogging,it is not allowed to set the chamber temperature."
+msgid "Low temperature filament (PLA/PETG/TPU) is loaded in the extruder. In order to avoid extruder clogging, it is not allowed to set the chamber temperature."
 msgstr "В экструдер загружен низкотемпературный материал (PLA/PETG/TPU). Чтобы избежать засорения экструдера, запрещается задавать температуру внутри термокамеры."
 
 msgid "When you set the chamber temperature below 40℃, the chamber temperature control will not be activated. And the target chamber temperature will automatically be set to 0℃."
@@ -6051,7 +6051,7 @@ msgstr "Сейчас идёт загрузка. Пожалуйста, повто
 msgid "Printer camera is malfunctioning."
 msgstr "Камера принтера неисправна."
 
-msgid "Problem occured. Please update the printer firmware and try again."
+msgid "Problem occurred. Please update the printer firmware and try again."
 msgstr "Возникла проблема. Пожалуйста, обновите прошивку принтера и повторите попытку."
 
 msgid "LAN Only Liveview is off. Please turn on the liveview on printer screen."
@@ -8515,7 +8515,7 @@ msgstr "Увеличивать масштаб по направлению к к�
 msgid "Always show shells in preview"
 msgstr "Показывать оболочку модели в режиме предпросмотра"
 
-msgid "Always show shells or not in preview view tab.If change value,you should reslice."
+msgid "Always show shells or not in preview view tab. If you change this value, you should reslice."
 msgstr "Всегда показывать оболочку модели в режиме предпросмотра нарезки. При отключении для отображения изменения нарежьте стол заново."
 
 msgid "Import a single SVG and split it"
@@ -9154,7 +9154,7 @@ msgstr "Материал не соответствует материалу в �
 msgid "The selected printer (%s) is incompatible with the print file configuration (%s). Please adjust the printer preset in the prepare page or choose a compatible printer on this page."
 msgstr "Выбранный принтер (%s) несовместим с конфигурацией файла печати (%s). Пожалуйста, измените профиль принтера на странице подготовки или выберите совместимый принтер на этой странице."
 
-msgid "When enable spiral vase mode, machines with I3 structure will not generate timelapse videos."
+msgid "When enabling spiral vase mode, machines with I3 structure will not generate timelapse videos."
 msgstr "При включении режима «Спиральная ваза» принтеры с кинематикой I3 не будут писать таймлапс."
 
 msgid "The current printer does not support timelapse in Traditional Mode when printing By-Object."

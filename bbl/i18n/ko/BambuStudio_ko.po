@@ -1085,7 +1085,7 @@ msgstr "커넥터가 절단 윤곽에서 벗어남"
 msgid "connector is out of object"
 msgstr "커넥터가 객체에서 벗어남"
 
-msgid "connectors is out of object"
+msgid "connectors are out of object"
 msgstr "커넥터는 객체 표면에 있어야 합니다."
 
 msgid "Some connectors are overlapped"
@@ -1273,13 +1273,13 @@ msgstr ""
 "기능 1이 초기화되었습니다,\n"
 "기능 2가 기능 1이 되었습니다"
 
-msgid "Warning:please select Plane's feature."
+msgid "Warning: Please select a Plane feature."
 msgstr "경고: 비행기 기능을 선택하세요."
 
-msgid "Warning:please select Point's or Circle's feature."
+msgid "Warning: Please select a Point or Circle feature."
 msgstr "경고: 포인트 또는 서클의 기능을 선택하세요."
 
-msgid "Warning:please select two different mesh."
+msgid "Warning: Please select two different meshes."
 msgstr "경고: 서로 다른 두 개의 메시를 선택하세요."
 
 msgid "Copy to clipboard"
@@ -1528,31 +1528,31 @@ msgstr "포함 깊이"
 msgid "Text Gap"
 msgstr "글자 간격"
 
-msgid "Warning:There is a mirror in the text matrix, and dragging it will completely regenerate it."
+msgid "Warning: There is a mirror in the text matrix, and dragging it will completely regenerate it."
 msgstr "경고: 텍스트 매트릭스에 대칭이 있으며 드래그하면 완전히 재생성됩니다."
 
-msgid "Warning:Due to font upgrades,previous font may not necessarily be replaced successfully, and recommend you to modify the font."
+msgid "Warning: Due to font upgrades, previous font may not necessarily be replaced successfully. Please modify the font."
 msgstr "경고: 글꼴 업그레이드로 인해 이전 글꼴이 성공적으로 대체되지 않을 수 있으니 글꼴을 수정하는 것이 좋습니다."
 
-msgid "Warning:create text fail."
+msgid "Warning: Text creation failed."
 msgstr "경고: 텍스트 작성에 실패했습니다."
 
-msgid "Warning:text normal is error."
+msgid "Warning: Text normal has an error."
 msgstr "경고: 일반 텍스트 오류입니다."
 
-msgid "Warning:text normal has been reset."
+msgid "Warning: Text normal has been reset."
 msgstr "경고: 텍스트 일반이 재설정되었습니다."
 
-msgid "Warning:current text spacing is not very reasonable. If you continue editing, a more reasonable text spacing will be generated."
+msgid "Warning: Current text spacing is not optimal. If you continue editing, a more reasonable text spacing will be generated."
 msgstr "경고: 현재 텍스트 간격이 적절하지 않습니다. 편집을 계속하면 더 합리적인 텍스트 간격이 생성됩니다."
 
-msgid "Warning:old matrix has at least two parameters: mirroring, scaling, and rotation. If you continue editing, it may not be correct. Please dragging text or cancel using current pose, save and reedit again."
+msgid "Warning: Old matrix has at least two parameters: mirroring, scaling, and rotation. If you continue editing, it may not be correct. Please drag the text or cancel the current pose, save and reedit again."
 msgstr "경고: 이전 매트릭스에는 미러링, 크기 조정 및 회전이라는 두 가지 이상의 매개변수가 있습니다. 계속 편집하면 올바르지 않을 수 있습니다. 텍스트를 드래그하거나 현재 포즈를 사용하여 취소하고 저장한 후 다시 편집하세요."
 
-msgid "Error:Detecting an incorrect mesh id or an unknown error, regenerating text may result in incorrect outcomes.Please drag text,save it then reedit it again."
+msgid "Error: Detecting an incorrect mesh id or an unknown error, regenerating text may result in incorrect outcomes. Please drag text, save it then reedit it again."
 msgstr "오류: 잘못된 메시 ID 또는 알 수 없는 오류를 감지하여 텍스트를 다시 생성하면 잘못된 결과가 발생할 수 있으므로 텍스트를 드래그하여 저장한 후 다시 편집하세요."
 
-msgid "Warning:Due to functional upgrade, rotation information cannot be restored. Please drag or modify text,save it and reedit it will ok."
+msgid "Warning: Due to functional upgrade, rotation information cannot be restored. Please drag or modify text, save it and reedit it to fix the issue."
 msgstr "경고: 기능 업그레이드로 인해 회전 정보를 복원할 수 없습니다. 텍스트를 드래그하거나 수정한 후 저장하고 다시 편집하면 정상적으로 복구됩니다."
 
 msgid "Detected that text did not adhere to mesh surface. Please manually drag yellow square to mesh surface that needs to be adhered."
@@ -1770,7 +1770,7 @@ msgstr "엠보싱 모양의 누락된 SVG 파일"
 msgid "Missing data of svg file"
 msgstr "누락된 SVG 파일 데이터"
 
-msgid "Tip:If you want to place svg file on another part surface,you should select part first, and then drag svg file to the part surface."
+msgid "Tip: If you want to place an SVG file on another part surface, select the part first, then drag the SVG file to the part surface."
 msgstr "팁: 다른 파트 서페이스에 SVG 파일을 배치하려면 먼저 파트를 선택한 다음 SVG 파일을 파트 서페이스로 드래그해야 합니다."
 
 #. TRN - Preview of filename after clear local filepath.
@@ -3816,7 +3816,7 @@ msgstr "새 필라멘트를 삽입할 때 AMS가 자동으로 정보를 읽지 �
 msgid "Power on update"
 msgstr "시작 시 업데이트"
 
-msgid "The AMS will automatically read the information of inserted filament on start-up. It will take about 1 minute.The reading process will roll filament spools."
+msgid "The AMS will automatically read the information of inserted filament on start-up. It will take about 1 minute. The reading process will roll filament spools."
 msgstr "AMS는 시작 시 삽입된 필라멘트의 정보를 자동으로 읽습니다. 약 1분이 소요됩니다. 읽는 과정에서 필라멘트 스풀이 회전합니다."
 
 msgid "The AMS will not automatically read information from inserted filament during startup and will continue to use the information recorded before the last shutdown."
@@ -4056,7 +4056,7 @@ msgstr ""
 "기본값으로 재설정"
 
 #, c-format, boost-format
-msgid "Current chamber temperature is higher than the material's safe temperature,it may result in material softening and clogging.The maximum safe temperature for the material is %d"
+msgid "Current chamber temperature is higher than the material's safe temperature, it may result in material softening and clogging. The maximum safe temperature for the material is %d"
 msgstr "현재 챔버 온도가 재료의 안전 온도보다 높아 재료가 연화되고 노즐이 막힐 수 있으며, 재료의 최대 안전 온도는 %d입니다"
 
 msgid ""
@@ -4344,10 +4344,10 @@ msgstr "일시 중지 (첫 레이어 오류)"
 msgid "Pause (nozzle clog)"
 msgstr "일시 중지 (노즐 막힘)"
 
-msgid "Measuring motion percision"
+msgid "Measuring motion precision"
 msgstr "모션 정확도 측정중"
 
-msgid "Enhancing motion percision"
+msgid "Enhancing motion precision"
 msgstr "모션 정확도 향상"
 
 msgid "Measure motion accuracy"
@@ -4493,7 +4493,7 @@ msgstr "AMS 온도가 너무 높아 필라멘트가 연화될 수 있습니다. 
 msgid "The current chamber temperature or the target chamber temperature exceeds 45℃.In order to avoid extruder clogging,low temperature filament(PLA/PETG/TPU) is not allowed to be loaded."
 msgstr "현재 챔버 온도 또는 목표 챔버 온도가 45℃를 초과합니다. 압출기 막힘을 방지하기 위해 저온 필라멘트(PLA/PETG/TPU)는 로드할 수 없습니다."
 
-msgid "Low temperature filament(PLA/PETG/TPU) is loaded in the extruder.In order to avoid extruder clogging,it is not allowed to set the chamber temperature."
+msgid "Low temperature filament (PLA/PETG/TPU) is loaded in the extruder. In order to avoid extruder clogging, it is not allowed to set the chamber temperature."
 msgstr "압출기에 저온 필라멘트(PLA/PETG/TPU)가 적재되며, 압출기 막힘을 방지하기 위해 챔버 온도를 설정할 수 없습니다."
 
 msgid "When you set the chamber temperature below 40℃, the chamber temperature control will not be activated. And the target chamber temperature will automatically be set to 0℃."
@@ -5961,7 +5961,7 @@ msgstr "프린터가 현재 다운로드 중입니다. 다운로드가 완료된
 msgid "Printer camera is malfunctioning."
 msgstr "프린터 카메라가 오작동합니다."
 
-msgid "Problem occured. Please update the printer firmware and try again."
+msgid "Problem occurred. Please update the printer firmware and try again."
 msgstr "문제가 발생했습니다. 프린터 펌웨어를 업데이트하고 다시 시도하세요."
 
 msgid "LAN Only Liveview is off. Please turn on the liveview on printer screen."
@@ -8398,7 +8398,7 @@ msgstr "2D 창 중앙이 아닌 3D 보기에서 마우스 포인터의 위치를
 msgid "Always show shells in preview"
 msgstr "항상 셸을 미리 보기로 표시"
 
-msgid "Always show shells or not in preview view tab.If change value,you should reslice."
+msgid "Always show shells or not in preview view tab. If you change this value, you should reslice."
 msgstr "미리보기 탭에서 항상 셸을 표시하거나 표시하지 않으며 값을 변경하면 다시 릴리스해야 합니다."
 
 msgid "Import a single SVG and split it"
@@ -9026,7 +9026,7 @@ msgstr "필라멘트가 AMS 슬롯의 필라멘트와 일치하지 않습니다.
 msgid "The selected printer (%s) is incompatible with the print file configuration (%s). Please adjust the printer preset in the prepare page or choose a compatible printer on this page."
 msgstr "선택한 프린터(%s)가 출력 파일 구성(%s)과 호환되지 않습니다. 준비 페이지에서 프린터 사전 설정을 조정하거나 이 페이지에서 호환되는 프린터를 선택하세요."
 
-msgid "When enable spiral vase mode, machines with I3 structure will not generate timelapse videos."
+msgid "When enabling spiral vase mode, machines with I3 structure will not generate timelapse videos."
 msgstr "나선형 꽃병 모드가 활성화되면 I3 구조의 머신은 타임랩스 동영상을 생성하지 않습니다."
 
 msgid "The current printer does not support timelapse in Traditional Mode when printing By-Object."
