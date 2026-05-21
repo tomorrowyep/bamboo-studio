@@ -37,12 +37,17 @@ public:
 
     void msw_rescale();
 
+    // Persist the current webview zoom level to AppConfig.
+    // Called from MainFrame's close handler so the level survives app restarts.
+    void SaveZoom();
+
     wxWebView *GetWebView() const {
         if (m_device_webview) return m_device_webview->GetWebView();
         return nullptr;
     }
 
 private:
+    void OnWebLoaded(wxWebViewEvent& evt);
     PrinterWebView*                    m_device_webview{nullptr};   // owned by wx parent
     std::unique_ptr<DeviceHttpServer>  m_device_http_server;
     std::unique_ptr<DeviceWebBridge>   m_device_web_bridge;

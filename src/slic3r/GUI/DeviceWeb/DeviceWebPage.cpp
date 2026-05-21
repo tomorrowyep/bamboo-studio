@@ -5,6 +5,8 @@
 #include "libslic3r_version.h"
 #include "DeviceWebPage.hpp"
 
+#include <stdexcept>
+
 #if defined(__WXOSX__)
 #include "slic3r/Utils/MacDarkMode.hpp"
 #endif
@@ -39,6 +41,13 @@ DeviceWebPage::DeviceWebPage(wxWindow *parent): wxPanel(parent, wxID_ANY, wxDefa
 
     auto web_sizer = new wxBoxSizer(wxVERTICAL);
     web_sizer->Add(m_device_webview, 1, wxEXPAND);
+
+    // Restore saved zoom once the page has finished loading.
+    // Binding to GetWebView() here rather than inside PrinterWebView keeps
+    // this behaviour exclusive to the filament manager (PrinterWebView is
+    // reused by the printer-web panel in MainFrame).
+    if (wxWebView* wv = GetWebView())
+        wv->Bind(wxEVT_WEBVIEW_LOADED, &DeviceWebPage::OnWebLoaded, this);
 
     LoadUrl();
 
@@ -126,6 +135,45 @@ void DeviceWebPage::NotifyFilamentMachineChanged()
         return;
 
     m_device_web_mgr->NotifyState("filament", "machine", "selected_changed");
+}
+
+void DeviceWebPage::OnWebLoaded(wxWebViewEvent& evt)
+{
+    evt.Skip();
+
+    auto* config = wxGetApp().app_config;
+    if (!config || !config->has("filament_manager_zoom_factor"))
+        return;
+
+    wxWebView* wv = GetWebView();
+    if (!wv)
+        return;
+
+    try {
+        float zoom = std::stof(config->get("filament_manager_zoom_factor"));
+        if (zoom >= 0.25f && zoom <= 5.0f)
+            wv->SetZoomFactor(zoom);
+    } catch (const std::exception&) {
+        // Ignore malformed config values; browser default (1.0) will be used.
+    }
+}
+
+void DeviceWebPage::SaveZoom()
+{
+    wxWebView* wv = GetWebView();
+    if (!wv)
+        return;
+
+    float zoom = wv->GetZoomFactor();
+    if (zoom <= 0.0f)
+        return;
+
+    auto* config = wxGetApp().app_config;
+    if (!config)
+        return;
+
+    config->set("filament_manager_zoom_factor", std::to_string(zoom));
+    config->save();
 }
 
 }}
