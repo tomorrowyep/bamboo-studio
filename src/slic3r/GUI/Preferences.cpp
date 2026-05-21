@@ -1319,6 +1319,10 @@ wxWindow* PreferencesDialog::create_general_page()
         50, "single_instance");
 
     auto item_auto_transfer_when_switch_preset = create_item_checkbox(_L("Automatically transfer modified value when switching process and filament presets"), page,_L("After closing, a popup will appear to ask each time"), 50, "auto_transfer_when_switch_preset");
+    auto item_autosave = create_item_checkbox(_L("Auto-save project every 5 minutes"), page,
+                                              _L("Automatically save the open project file every 5 minutes. Only saves if the project has a filename and unsaved changes."), 50,
+                                              "autosave_enabled");
+
     auto item_bed_type_follow_preset = create_item_checkbox(_L("Auto plate type"), page,
                                                          _L("Studio will remember build plate selected last time for certain printer model."), 50,
                                                          "user_bed_type");
@@ -1343,7 +1347,7 @@ wxWindow* PreferencesDialog::create_general_page()
                                                          _L("Zoom in towards the mouse pointer's position in the 3D view, rather than the 2D window center."), 50,
                                                          "zoom_to_mouse");
     auto  item_show_shells_in_preview_settings = create_item_checkbox(_L("Always show shells in preview"), page,
-                                                         _L("Always show shells or not in preview view tab.If change value,you should reslice."), 50,
+                                                         _L("Always show shells or not in preview view tab. If you change this value, you should reslice."), 50,
                                                          "show_shells_in_preview");
     auto  item_import_single_svg_and_split         = create_item_checkbox(_L("Import a single SVG and split it"), page,
                                                                      _L("Import a single SVG and then split it to several parts."), 50,
@@ -1425,6 +1429,9 @@ wxWindow* PreferencesDialog::create_general_page()
 
     auto item_show_history = create_item_checkbox(_L("Show history on the home page"), page, _L("Show history on the home page"), 50, "show_print_history");
 
+    auto item_makerworld_fullsite = create_item_checkbox(_L("Open full MakerWorld site instead of the simplified Studio view"), page,
+        _L("Load the full MakerWorld website in the Online Models tab instead of the restricted Studio webview."), 50, "makerworld_use_full_site");
+
     std::vector<wxString>  air_temp_timing_list = {_L("Reminder During Slicing"), _L("Automatic mode")};
     std::vector<std::string> air_temp_timing_value_list = {"slicing", "auto"};
 
@@ -1452,7 +1459,43 @@ wxWindow* PreferencesDialog::create_general_page()
     //dark mode
 #ifdef _WIN32
     auto title_darkmode = create_item_title(_L("Dark Mode"), page, _L("Dark Mode"));
-    auto item_darkmode = create_item_darkmode_checkbox(_L("Enable dark mode"), page,_L("Enable dark mode"), 50, "dark_color_mode");
+    auto item_darkmode = create_item_darkmode_checkbox(_L("Enable dark mode"), page, _L("Enable dark mode"), 50, "dark_color_mode");
+
+    // "Follow system theme" checkbox
+    auto sizer_follow = new wxBoxSizer(wxHORIZONTAL);
+    sizer_follow->Add(0, 0, 0, wxEXPAND | wxLEFT, 23);
+    m_dark_mode_follow_system_checkbox = new ::CheckBox(page);
+    m_dark_mode_follow_system_checkbox->SetValue(app_config->get("dark_mode_follow_system") == "1");
+    sizer_follow->Add(m_dark_mode_follow_system_checkbox, 0, wxALIGN_CENTER, 0);
+    sizer_follow->Add(0, 0, 0, wxEXPAND | wxLEFT, 8);
+    auto follow_label = new wxStaticText(page, wxID_ANY, _L("Follow system theme"), wxDefaultPosition, wxDefaultSize, 0);
+    follow_label->SetForegroundColour(DESIGN_GRAY900_COLOR);
+    follow_label->SetFont(::Label::Body_13);
+    sizer_follow->Add(follow_label, 0, wxALIGN_CENTER | wxALL, 3);
+    m_dark_mode_follow_system_checkbox->SetToolTip(_L("Automatically switch dark mode to match the Windows system theme."));
+    if (app_config->get("dark_mode_follow_system") == "1")
+        m_dark_mode_ckeckbox->Enable(false);
+    m_dark_mode_follow_system_checkbox->Bind(wxEVT_TOGGLEBUTTON, [this](wxCommandEvent& e) {
+        bool follow = m_dark_mode_follow_system_checkbox->GetValue();
+        app_config->set("dark_mode_follow_system", follow ? "1" : "0");
+        app_config->save();
+        m_dark_mode_ckeckbox->Enable(!follow);
+        if (follow) {
+            bool sys_dark = wxSystemSettings::GetAppearance().IsDark();
+            app_config->set("dark_color_mode", sys_dark ? "1" : "0");
+            m_dark_mode_ckeckbox->SetValue(sys_dark);
+        }
+        wxGetApp().Update_dark_mode_flag();
+#ifdef _MSW_DARK_MODE
+        wxGetApp().force_colors_update();
+        wxGetApp().update_ui_from_settings();
+        set_dark_mode();
+#endif
+        SimpleEvent evt = SimpleEvent(EVT_GLCANVAS_COLOR_MODE_CHANGED);
+        wxPostEvent(wxGetApp().plater(), evt);
+        e.Skip();
+    });
+    auto item_darkmode_follow = sizer_follow;
 #endif
 
 #if 0
@@ -1490,6 +1533,7 @@ wxWindow* PreferencesDialog::create_general_page()
     sizer_page->Add(item_region, 0, wxTOP, FromDIP(3));
     sizer_page->Add(item_currency, 0, wxTOP, FromDIP(3));
     sizer_page->Add(item_auto_flush, 0, wxTOP, FromDIP(3));
+    sizer_page->Add(item_autosave, 0, wxTOP, FromDIP(3));
     sizer_page->Add(item_single_instance, 0, wxTOP, FromDIP(3));
     sizer_page->Add(item_bed_type_follow_preset, 0, wxTOP, FromDIP(3));
     //sizer_page->Add(item_hints, 0, wxTOP, FromDIP(3));
@@ -1527,15 +1571,17 @@ wxWindow* PreferencesDialog::create_general_page()
     sizer_page->Add(item_associate_stl, 0, wxTOP, FromDIP(3));
     sizer_page->Add(item_associate_step, 0, wxTOP, FromDIP(3));
 #endif // _WIN32
-    auto item_title_modelmall   = sizer_page->Add(title_modelmall, 0, wxTOP | wxEXPAND, FromDIP(20));
-    auto item_item_modelmall    = sizer_page->Add(item_modelmall, 0, wxTOP, FromDIP(3));
-    auto item_item_show_history = sizer_page->Add(item_show_history, 0, wxTOP, FromDIP(3));
+    auto item_title_modelmall        = sizer_page->Add(title_modelmall, 0, wxTOP | wxEXPAND, FromDIP(20));
+    auto item_item_modelmall         = sizer_page->Add(item_modelmall, 0, wxTOP, FromDIP(3));
+    auto item_item_show_history      = sizer_page->Add(item_show_history, 0, wxTOP, FromDIP(3));
+    auto item_item_mw_fullsite       = sizer_page->Add(item_makerworld_fullsite, 0, wxTOP, FromDIP(3));
 
-    auto update_modelmall = [this, item_title_modelmall, item_item_modelmall, item_item_show_history](wxEvent &e) {
+    auto update_modelmall = [this, item_title_modelmall, item_item_modelmall, item_item_show_history, item_item_mw_fullsite](wxEvent &e) {
         bool has_model_mall = wxGetApp().has_model_mall();
         item_title_modelmall->Show(has_model_mall);
         item_item_modelmall->Show(has_model_mall);
         item_item_show_history->Show(has_model_mall);
+        item_item_mw_fullsite->Show(has_model_mall);
         Layout();
         Fit();
     };
@@ -1561,6 +1607,7 @@ wxWindow* PreferencesDialog::create_general_page()
 #ifdef _WIN32
     sizer_page->Add(title_darkmode, 0, wxTOP | wxEXPAND, FromDIP(20));
     sizer_page->Add(item_darkmode, 0, wxEXPAND, FromDIP(3));
+    sizer_page->Add(item_darkmode_follow, 0, wxEXPAND, FromDIP(3));
 #endif
 
 #if 0
