@@ -323,7 +323,7 @@ msgstr "Vochtigheid"
 msgid "Temperature"
 msgstr "Temperatuur"
 
-msgid "Left Time"
+msgid "Remaining Time"
 msgstr "Resterende tijd"
 
 msgid "Drying"
@@ -596,7 +596,7 @@ msgstr "Convexe romp"
 msgid "Triangular facet"
 msgstr "Driehoekig facet"
 
-msgid "Warning: All triangle areas are too small,The current function is not working."
+msgid "Warning: All triangle areas are too small. The current function is not working."
 msgstr "Waarschuwing: Alle driehoekige gebieden zijn te klein; De huidige functie werkt niet."
 
 msgid "Lay on face"
@@ -1085,7 +1085,7 @@ msgstr "connectors zijn buiten de snijcontour"
 msgid "connector is out of object"
 msgstr "connector is buiten het object"
 
-msgid "connectors is out of object"
+msgid "connectors are out of object"
 msgstr "Verbindingen moeten zich op het objectoppervlak bevinden."
 
 msgid "Some connectors are overlapped"
@@ -1273,13 +1273,13 @@ msgstr ""
 "Kenmerk 1 is gereset, \n"
 "kenmerk 2 is kenmerk 1"
 
-msgid "Warning:please select Plane's feature."
+msgid "Warning: Please select a Plane feature."
 msgstr "Waarschuwing: selecteer de functie van Plane."
 
-msgid "Warning:please select Point's or Circle's feature."
+msgid "Warning: Please select a Point or Circle feature."
 msgstr "Waarschuwing: selecteer de functie Punt of Cirkel."
 
-msgid "Warning:please select two different mesh."
+msgid "Warning: Please select two different meshes."
 msgstr "Waarschuwing: selecteer twee verschillende mazen."
 
 msgid "Copy to clipboard"
@@ -1528,31 +1528,31 @@ msgstr "Ingebedde diepte"
 msgid "Text Gap"
 msgstr "Tussenruimte in tekst"
 
-msgid "Warning:There is a mirror in the text matrix, and dragging it will completely regenerate it."
+msgid "Warning: There is a mirror in the text matrix, and dragging it will completely regenerate it."
 msgstr "Waarschuwing: Er zit een spiegel in de tekstmatrix. Als je de matrix versleept, wordt deze volledig vernieuwd."
 
-msgid "Warning:Due to font upgrades,previous font may not necessarily be replaced successfully, and recommend you to modify the font."
+msgid "Warning: Due to font upgrades, previous font may not necessarily be replaced successfully. Please modify the font."
 msgstr "Waarschuwing:Als gevolg van lettertype-upgrades kan het vorige lettertype niet noodzakelijkerwijs met succes worden vervangen, en raden we u aan het lettertype aan te passen."
 
-msgid "Warning:create text fail."
+msgid "Warning: Text creation failed."
 msgstr "Waarschuwing: Het maken van tekst is mislukt."
 
-msgid "Warning:text normal is error."
+msgid "Warning: Text normal has an error."
 msgstr "Waarschuwing: Tekst normaal is fout."
 
-msgid "Warning:text normal has been reset."
+msgid "Warning: Text normal has been reset."
 msgstr "Waarschuwing: Tekst normaal is gereset."
 
-msgid "Warning:current text spacing is not very reasonable. If you continue editing, a more reasonable text spacing will be generated."
+msgid "Warning: Current text spacing is not optimal. If you continue editing, a more reasonable text spacing will be generated."
 msgstr "Waarschuwing: de huidige tekstruimte is niet erg redelijk. Als je doorgaat met bewerken, wordt er een meer redelijke tekstruimte gegenereerd."
 
-msgid "Warning:old matrix has at least two parameters: mirroring, scaling, and rotation. If you continue editing, it may not be correct. Please dragging text or cancel using current pose, save and reedit again."
+msgid "Warning: Old matrix has at least two parameters: mirroring, scaling, and rotation. If you continue editing, it may not be correct. Please drag the text or cancel the current pose, save and reedit again."
 msgstr "Waarschuwing: oude matrix heeft minstens twee parameters: spiegeling, schaling en rotatie. Als je doorgaat met bewerken, is deze mogelijk niet correct. Sleep tekst of annuleer met de huidige houding, sla op en bewerk opnieuw."
 
-msgid "Error:Detecting an incorrect mesh id or an unknown error, regenerating text may result in incorrect outcomes.Please drag text,save it then reedit it again."
+msgid "Error: Detecting an incorrect mesh id or an unknown error, regenerating text may result in incorrect outcomes. Please drag text, save it then reedit it again."
 msgstr "Fout: Als een onjuist mesh-id of een onbekende fout wordt gedetecteerd, kan het opnieuw genereren van tekst onjuiste resultaten opleveren. Sleep tekst, sla deze op en bewerk deze opnieuw."
 
-msgid "Warning:Due to functional upgrade, rotation information cannot be restored. Please drag or modify text,save it and reedit it will ok."
+msgid "Warning: Due to functional upgrade, rotation information cannot be restored. Please drag or modify text, save it and reedit it to fix the issue."
 msgstr "Waarschuwing: Door een functionele upgrade kan de rotatie-informatie niet worden hersteld. Sleep of wijzig tekst, sla het op en wijzig het opnieuw als het goed is."
 
 msgid "Detected that text did not adhere to mesh surface. Please manually drag yellow square to mesh surface that needs to be adhered."
@@ -1770,7 +1770,7 @@ msgstr "Ontbrekend svg-bestand in reliëfvorm"
 msgid "Missing data of svg file"
 msgstr "Ontbrekende gegevens van svg-bestand"
 
-msgid "Tip:If you want to place svg file on another part surface,you should select part first, and then drag svg file to the part surface."
+msgid "Tip: If you want to place an SVG file on another part surface, select the part first, then drag the SVG file to the part surface."
 msgstr "Tip: Als u een svg-bestand op een ander onderdeeloppervlak wilt plaatsen, moet u eerst het onderdeel selecteren en vervolgens het svg-bestand naar het onderdeeloppervlak slepen."
 
 #. TRN - Preview of filename after clear local filepath.
@@ -2979,7 +2979,7 @@ msgstr ""
 msgid "Enabling filtration redirects the right fan to filter gas, which may reduce cooling performance."
 msgstr "Als u filtratie inschakelt, wordt de juiste ventilator opnieuw ingezet om gas te filteren. Dit kan de koelprestaties verminderen."
 
-msgid "Enabling filtration during printing may reduce cooling and affect print qulity. Please choose carefully"
+msgid "Enabling filtration during printing may reduce cooling and affect print quality. Please choose carefully"
 msgstr "Het inschakelen van filtratie tijdens het printen kan de koeling verminderen en de printkwaliteit beïnvloeden. Kies daarom zorgvuldig."
 
 msgid "The selected material only supports the current fan mode, and it can't be changed during printing."
@@ -3813,7 +3813,7 @@ msgstr "Update gegevens bij invoeren"
 msgid "The AMS will automatically read the filament information when inserting a new Bambu Lab filament. This takes about 20 seconds."
 msgstr "De AMS zal automatisch de filamentinformatie lezen bij het plaatsen van een nieuw Bambu Lab filament. Dit duurt ongeveer 20 seconden."
 
-msgid "Note: if a new filament is inserted during  printing, the AMS will not automatically read any information until printing is completed."
+msgid "Note: if a new filament is inserted during printing, the AMS will not automatically read any information until printing is completed."
 msgstr "Opmerking: als er tijdens het printen een nieuw filament wordt geplaatst, zal het AMS niet automatisch informatie lezen totdat het printen is voltooid."
 
 msgid "When inserting a new filament, the AMS will not automatically read its information, leaving it blank for you to enter manually."
@@ -3822,7 +3822,7 @@ msgstr "Bij het laden van nieuw filament zal de informatie niet automatisch inge
 msgid "Power on update"
 msgstr "Update gegevens bij aanzetten"
 
-msgid "The AMS will automatically read the information of inserted filament on start-up. It will take about 1 minute.The reading process will roll filament spools."
+msgid "The AMS will automatically read the information of inserted filament on start-up. It will take about 1 minute. The reading process will roll filament spools."
 msgstr "De AMS leest automatisch de informatie van het ingevoegde filament bij het opstarten. Dit duurt ongeveer 1 minuut. Tijdens het leesproces zullen de filamentspoelen rollen."
 
 msgid "The AMS will not automatically read information from inserted filament during startup and will continue to use the information recorded before the last shutdown."
@@ -4062,7 +4062,7 @@ msgstr ""
 "Teruggezet naar standaard"
 
 #, c-format, boost-format
-msgid "Current chamber temperature is higher than the material's safe temperature,it may result in material softening and clogging.The maximum safe temperature for the material is %d"
+msgid "Current chamber temperature is higher than the material's safe temperature, it may result in material softening and clogging. The maximum safe temperature for the material is %d"
 msgstr "Current chamber temperature is higher than the material's safe temperature; this may result in material softening and nozzle clogs.The maximum safe temperature for the material is %d"
 
 msgid ""
@@ -4350,10 +4350,10 @@ msgstr ""
 msgid "Pause (nozzle clog)"
 msgstr ""
 
-msgid "Measuring motion percision"
+msgid "Measuring motion precision"
 msgstr ""
 
-msgid "Enhancing motion percision"
+msgid "Enhancing motion precision"
 msgstr ""
 
 msgid "Measure motion accuracy"
@@ -4499,7 +4499,7 @@ msgstr "De AMS-temperatuur is te hoog, waardoor het filament zacht kan worden. W
 msgid "The current chamber temperature or the target chamber temperature exceeds 45℃.In order to avoid extruder clogging,low temperature filament(PLA/PETG/TPU) is not allowed to be loaded."
 msgstr "De huidige kamertemperatuur of de gewenste kamertemperatuur is hoger dan 45℃. Om verstopping van de extruder te voorkomen, is het niet toegestaan filament met een lage temperatuur (PLA/PETG/TPU) te laden."
 
-msgid "Low temperature filament(PLA/PETG/TPU) is loaded in the extruder.In order to avoid extruder clogging,it is not allowed to set the chamber temperature."
+msgid "Low temperature filament (PLA/PETG/TPU) is loaded in the extruder. In order to avoid extruder clogging, it is not allowed to set the chamber temperature."
 msgstr "Filament op lage temperatuur (PLA/PETG/TPU) wordt in de extruder geladen. Om verstopping van de extruder te voorkomen, is het instellen van de kamertemperatuur niet toegestaan."
 
 msgid "When you set the chamber temperature below 40℃, the chamber temperature control will not be activated. And the target chamber temperature will automatically be set to 0℃."
@@ -5969,7 +5969,7 @@ msgstr "De printer is momenteel bezig met downloaden. Probeer het opnieuw nadat 
 msgid "Printer camera is malfunctioning."
 msgstr "De printercamera werkt niet goed."
 
-msgid "Problem occured. Please update the printer firmware and try again."
+msgid "Problem occurred. Please update the printer firmware and try again."
 msgstr "Er heeft zich een probleem voorgedaan. Werk de printerfirmware bij en probeer het opnieuw."
 
 msgid "LAN Only Liveview is off. Please turn on the liveview on printer screen."
@@ -6692,7 +6692,7 @@ msgctxt "Firmware"
 msgid "Update"
 msgstr ""
 
-msgid "Assistant(HMS)"
+msgid "Assistant (HMS)"
 msgstr "Assistent (HMS)"
 
 msgid "Go to"
@@ -7404,7 +7404,7 @@ msgstr "Herstellen"
 msgid "The current hot bed temperature is relatively high. The nozzle may be clogged when printing this filament in a closed enclosure. Please open the front door and/or remove the upper glass."
 msgstr "The current heatbed temperature is relatively high. The nozzle may clog when printing this filament in a closed environment. Please open the front door and/or remove the upper glass."
 
-msgid "The nozzle hardness required by the filament is higher than the default nozzle hardness of the printer. Please replace the hardened nozzle or filament, otherwise, the nozzle will be attrited or damaged."
+msgid "The nozzle hardness required by the filament is higher than the default nozzle hardness of the printer. Please replace the hardened nozzle or filament, otherwise, the nozzle will be worn or damaged."
 msgstr "De hardheid van de nozzle die vereist is voor het filament is hoger dan de standaard hardheid van de nozzle van de printer. Vervang het verharde nozzle of het filament, anders zal de nozzle beschadigd raken."
 
 msgid "Enabling traditional timelapse photography may cause surface imperfections. It is recommended to change to smooth mode."
@@ -8405,7 +8405,7 @@ msgstr "Zoom in op de positie van de muisaanwijzer in de 3D-weergave in plaats v
 msgid "Always show shells in preview"
 msgstr "Shells altijd weergeven in preview"
 
-msgid "Always show shells or not in preview view tab.If change value,you should reslice."
+msgid "Always show shells or not in preview view tab. If you change this value, you should reslice."
 msgstr "Schakelt het tonen van shells in het tabblad Voorbeeldweergave in: als u de waarde wijzigt, moet u opnieuw slicen."
 
 msgid "Import a single SVG and split it"
@@ -9033,7 +9033,7 @@ msgstr "Het filament komt niet overeen met het filament in de AMS-sleuf. Update 
 msgid "The selected printer (%s) is incompatible with the print file configuration (%s). Please adjust the printer preset in the prepare page or choose a compatible printer on this page."
 msgstr "De geselecteerde printer (%s) is niet compatibel met de printbestandsconfiguratie (%s). Pas de printervoorkeuze aan op de voorwerkpagina of kies een compatibele printer op deze pagina."
 
-msgid "When enable spiral vase mode, machines with I3 structure will not generate timelapse videos."
+msgid "When enabling spiral vase mode, machines with I3 structure will not generate timelapse videos."
 msgstr "When spiral vase mode is enabled, machines with I3 structure will not generate timelapse videos."
 
 msgid "The current printer does not support timelapse in Traditional Mode when printing By-Object."
