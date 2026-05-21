@@ -1106,7 +1106,7 @@ msgstr " соединения выходят за контур модели."
 msgid "connector is out of object"
 msgstr " соединение находится за пределами модели."
 
-msgid "connectors is out of object"
+msgid "connectors are out of object"
 msgstr " соединения находятся за пределами модели."
 
 msgid "Some connectors are overlapped"
@@ -1579,7 +1579,7 @@ msgstr ""
 msgid "Warning:old matrix has at least two parameters: mirroring, scaling, and rotation. If you continue editing, it may not be correct. Please dragging text or cancel using current pose, save and reedit again."
 msgstr ""
 
-msgid "Error:Detecting an incorrect mesh id or an unknown error, regenerating text may result in incorrect outcomes.Please drag text,save it then reedit it again."
+msgid "Error: Detecting an incorrect mesh id or an unknown error, regenerating text may result in incorrect outcomes. Please drag text, save it then reedit it again."
 msgstr ""
 
 msgid "Warning:Due to functional upgrade, rotation information cannot be restored. Please drag or modify text,save it and reedit it will ok."
@@ -4407,10 +4407,10 @@ msgstr ""
 msgid "Pause (nozzle clog)"
 msgstr ""
 
-msgid "Measuring motion percision"
+msgid "Measuring motion precision"
 msgstr ""
 
-msgid "Enhancing motion percision"
+msgid "Enhancing motion precision"
 msgstr ""
 
 msgid "Measure motion accuracy"
@@ -6051,7 +6051,7 @@ msgstr "Сейчас идёт загрузка. Пожалуйста, повто
 msgid "Printer camera is malfunctioning."
 msgstr "Камера принтера неисправна."
 
-msgid "Problem occured. Please update the printer firmware and try again."
+msgid "Problem occurred. Please update the printer firmware and try again."
 msgstr "Возникла проблема. Пожалуйста, обновите прошивку принтера и повторите попытку."
 
 msgid "LAN Only Liveview is off. Please turn on the liveview on printer screen."
@@ -9154,7 +9154,7 @@ msgstr "Материал не соответствует материалу в �
 msgid "The selected printer (%s) is incompatible with the print file configuration (%s). Please adjust the printer preset in the prepare page or choose a compatible printer on this page."
 msgstr "Выбранный принтер (%s) несовместим с конфигурацией файла печати (%s). Пожалуйста, измените профиль принтера на странице подготовки или выберите совместимый принтер на этой странице."
 
-msgid "When enable spiral vase mode, machines with I3 structure will not generate timelapse videos."
+msgid "When enabling spiral vase mode, machines with I3 structure will not generate timelapse videos."
 msgstr "При включении режима «Спиральная ваза» принтеры с кинематикой I3 не будут писать таймлапс."
 
 msgid "The current printer does not support timelapse in Traditional Mode when printing By-Object."
