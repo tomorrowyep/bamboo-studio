@@ -1,0 +1,236 @@
+[workspace]
+name = "BambuStudio"
+description = "Pixi PoC: replace ExternalProject deps with conda-forge binaries"
+channels = ["conda-forge"]
+platforms = ["linux-64", "win-64", "osx-arm64"]
+
+[system-requirements]
+libc = "2.34"  # webkit2gtk4.1 needs glibc >=2.34 (linux only)
+
+# Cross-platform deps. Things only one platform needs go in [target.<plat>.dependencies] below.
+[dependencies]
+cmake = ">=3.27"
+ninja = "*"
+pkg-config = "*"
+sccache = "*"  # used as CMAKE_<LANG>_COMPILER_LAUNCHER; cross-platform, native GHA cache backend
+
+# PoC: 3 deps currently built via deps/ ExternalProject
+libboost-devel = ">=1.84"
+tbb-devel = ">=2021.5"
+libcurl = "*"
+zlib = "*"
+eigen = ">=3.3,<3.5"  # 3.5+ moved version macros, breaks bundled FindEigen3
+expat = "*"
+libpng = "*"
+libjpeg-turbo = "*"
+libtiff = "*"
+freetype = "*"
+glew = "*"
+glfw = "*"
+cereal = "*"
+nlopt = "*"
+openvdb = "*"
+openexr = "*"
+imath = "*"
+blosc = "*"
+cgal-cpp = "*"
+gmp = "*"
+mpfr = "*"
+libopencv = "*"
+occt = "*"
+ffmpeg = "*"  # CMakeLists.txt:739 uses file(GLOB) so any FFmpeg with libavcodec is OK
+assimp = "*"
+
+# Linux-only: gcc/g++ + system libs that bambulab/wxWidgets fork (GTK3) and the
+# main configure rely on.
+[target.linux-64.dependencies]
+compilers = ">=1.10"
+mold = "*"     # CMAKE_LINKER_TYPE=MOLD; bambu-studio links 35+ static archives
+patchelf = "*" # appimage.sh: rewrite bambu-studio RPATH to $ORIGIN-relative
+bubblewrap = "*"  # AppRun: bind-mount AppDir/usr onto build-host $CONDA_PREFIX so
+               # baked-in absolute paths (webkit2gtk libexec, libcurl OPENSSLDIR,
+               # fontconfig defaults) resolve to the bundled tree at runtime
+dbus = "*"
+libgl-devel = "*"
+libegl-devel = "*"
+mesa-libgl-devel-cos7-x86_64 = "*"
+mesa-libegl-devel-cos7-x86_64 = "*"
+gtk3 = "*"  # required to build bambulab/wxWidgets fork
+glib = ">=2.84.3,<3"
+"webkit2gtk4.1" = "*"  # for wxWebView
+
+# macOS: clang via conda-forge (`compilers` -> clang/clangxx_osx-arm64) wraps
+# the system Xcode SDK, so Apple frameworks (Cocoa, OpenGL, WebKit) come
+# from /Library/Developer rather than being duplicated under the pixi env.
+# No GTK/dbus/EGL/webkit2gtk stack — wxWidgets builds against Cocoa.
+[target.osx-arm64.dependencies]
+compilers = ">=1.10"
+# Apple ships no gettext by default; brew/macports is the usual source.
+# Pull it from conda-forge so msgfmt is on PATH for the .po -> .mo step.
+gettext = "*"
+# DMG packaging: pure-Python wrapper around hdiutil. Pulled in here so
+# `pixi run dist` works out-of-the-box without Homebrew create-dmg.
+dmgbuild = ">=1.6"
+
+# Windows uses the user-installed Visual Studio (system MSVC) — conda-forge's
+# `vs2019_win-64`/`vs2022_win-64` wrappers shell out to that same toolchain
+# and add no value here.
+[target.win-64.dependencies]
+# CMakeLists.txt:5 hard-fails on Windows when CMake >= 4.0; conda-forge's
+# default win-64 cmake is 4.3+. Pin until upstream lifts the cap.
+cmake = ">=3.27,<4"
+# conda-forge's current win-64 ffmpeg is 8.x (avcodec-62), but
+# CMakeLists.txt:679-720 hardcodes 7.x DLL names (avcodec-61, swresample-5,
+# swscale-8, avutil-59). Pin to 7.1.* so bambustudio_copy_dlls() finds them.
+ffmpeg = "7.1.*"
+# OCCT 8.x merged TKSTEP/TKSTEP209/TKSTEPAttr/TKSTEPBase/TKXDESTEP into
+# TKDESTEP, but bambustudio_copy_dlls() (CMakeLists.txt:652-677) still
+# expects the old per-module DLL names. Pin to 7.x until upstream catches up.
+occt = "7.9.*"
+# ffmpeg's libavcodec.pc / libavformat.pc references -llzma. Conda-forge
+# doesn't pull xz transitively, so ask for it explicitly.
+xz = "*"
+# .NET SDK: hosts the WiX dotnet tool that scripts/pixi/windows/dist.ps1
+# bootstraps on first run to build the MSI (no conda-forge package for
+# WiX itself).
+dotnet = "*"
+
+# Linux pixi tasks (bash). Windows tasks live under [target.win-64.tasks.*]
+# in follow-up commits.
+
+[target.linux-64.tasks.setup-libnoise]
+cmd = "bash scripts/pixi/shared/setup-libnoise.sh"
+description = "Build bambulab/libnoise (no conda-forge package) and install into pixi env"
+
+[target.linux-64.tasks.setup-wxwidgets]
+cmd = "bash scripts/pixi/linux/setup-wxwidgets.sh"
+description = "Build bambulab/wxWidgets fork (custom patches) and install into pixi env"
+
+[target.linux-64.tasks.bootstrap]
+description = "One-time: build bambulab forks (libnoise, wxWidgets) into pixi env"
+depends-on = ["setup-libnoise", "setup-wxwidgets"]
+
+# macOS pixi tasks (bash). The top-level [tasks.build] / [tasks.bambu-studio]
+# entries below already dispatch to scripts/pixi/shared/{build,run}.sh,
+# which pick the osx-pixi-* preset on Darwin — no per-platform override
+# needed here.
+
+[target.osx-arm64.tasks.setup-libnoise]
+cmd = "bash scripts/pixi/shared/setup-libnoise.sh"
+description = "Build bambulab/libnoise (no conda-forge package) and install into pixi env"
+
+[target.osx-arm64.tasks.setup-wxwidgets]
+cmd = "bash scripts/pixi/macos/setup-wxwidgets.sh"
+description = "Build bambulab/wxWidgets fork as osx_cocoa and install into pixi env"
+
+[target.osx-arm64.tasks.bootstrap]
+description = "One-time: build bambulab forks (libnoise, wxWidgets) into pixi env"
+depends-on = ["setup-libnoise", "setup-wxwidgets"]
+
+# Top-level redirects (FreeCAD pattern: dev iteration → debug by default).
+# Use the explicit *-release variants for shipping/perf-checking builds.
+# Per-platform build / bambu-studio tasks live under [target.<plat>.tasks.*]
+# below and override these on Windows (PowerShell-driven).
+[tasks.build]
+description = "Build BambuStudio (Debug). Use `build-release` for the optimized variant."
+depends-on = ["build-debug"]
+
+[tasks.bambu-studio]
+description = "Launch the Debug bambu-studio binary. Args pass through; use `bambu-studio-release` for the optimized binary."
+cmd = "bash scripts/pixi/shared/run.sh"
+
+[tasks.build-debug]
+description = "Configure + build BambuStudio Debug into build/debug. Mem-aware parallelism."
+cmd = "bash scripts/pixi/shared/build.sh debug"
+
+[tasks.build-release]
+description = "Configure + build BambuStudio Release into build/release. Mem-aware parallelism."
+cmd = "bash scripts/pixi/shared/build.sh release"
+
+[tasks.bambu-studio-debug]
+description = "Launch build/debug/src/bambu-studio. Args pass through."
+cmd = "bash scripts/pixi/shared/run.sh"
+
+[tasks.bambu-studio-release]
+description = "Launch build/release/src/bambu-studio. Args pass through."
+cmd = "bash scripts/pixi/shared/run.sh"
+env = { BAMBU_BUILD_TYPE = "release" }
+
+[target.linux-64.tasks.dist]
+description = "Bundle the Release binary into a portable AppImage."
+depends-on = ["build-release"]
+cmd = "bash scripts/pixi/linux/appimage.sh release"
+
+# macOS: package* builds the .app, dist* wraps it in a DMG.
+[target.osx-arm64.tasks.package]
+description = "Build BambuStudio.app from the Release binary."
+depends-on = ["build-release"]
+cmd = "bash scripts/pixi/macos/package.sh release"
+
+[target.osx-arm64.tasks.dist]
+description = "Wrap the Release BambuStudio.app into a distributable DMG."
+depends-on = ["package"]
+cmd = "bash scripts/pixi/macos/dmg.sh release"
+
+# Windows pixi tasks (PowerShell). Scripts live under scripts/pixi/windows/.
+# These shadow the top-level [tasks.*] above on win-64. The debug/release
+# split from upstream is Linux-only for now; on Windows `pixi run build`
+# falls through to the single Release configuration here.
+
+[target.win-64.tasks.setup-libnoise]
+cmd = "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/pixi/windows/setup-libnoise.ps1"
+description = "Build bambulab/libnoise via deps/ ExternalProject and install into pixi env"
+
+[target.win-64.tasks.setup-occt-bridge]
+cmd = "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/pixi/windows/setup-occt-bridge.ps1"
+description = "Junction Library/bin/occt -> Library/bin so bambustudio_copy_dlls() finds OCCT DLLs"
+
+[target.win-64.tasks.setup-intl-bridge]
+cmd = "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/pixi/windows/setup-intl-bridge.ps1"
+description = "Generate intl.lib import library from intl-8.dll (conda-forge libintl ships DLL only)"
+
+[target.win-64.tasks.setup-lib-aliases]
+cmd = "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/pixi/windows/setup-lib-aliases.ps1"
+description = "Copy libfoo.lib -> foo.lib aliases for ffmpeg deps where conda-forge name diverges from -lfoo"
+
+[target.win-64.tasks.setup-wxwidgets]
+cmd = "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/pixi/windows/setup-wxwidgets.ps1"
+description = "Build bambulab/wxWidgets fork (with WebView Edge) and install into pixi env"
+
+[target.win-64.tasks.setup-webview2]
+cmd = "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/pixi/windows/setup-webview2.ps1"
+description = "Download Microsoft.Web.WebView2 NuGet redistributable into pixi env (no conda-forge package)"
+
+[target.win-64.tasks.bootstrap]
+description = "One-time: bridge OCCT/intl/lib-name layouts + build bambulab forks (libnoise, wxWidgets) + install WebView2 SDK into pixi env"
+depends-on = ["setup-libnoise", "setup-occt-bridge", "setup-intl-bridge", "setup-lib-aliases", "setup-webview2", "setup-wxwidgets"]
+
+# Windows has no pure Debug variant: conda-forge ships Release-only deps
+# (TBB, wxWidgets sub-deps, expat, png, tiff, jpeg, zlib), so linking a
+# /MDd /Od BambuStudio against them fails or mixes CRTs. Daily dev uses
+# RelWithDebInfo instead (/MD /O2 /Ob1 /Zi — debugger-friendly, no hacks).
+[target.win-64.tasks.build]
+description = "Configure + build BambuStudio RelWithDebInfo into build/relwithdebinfo. Mem-aware parallelism."
+cmd = "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/pixi/windows/build.ps1 relwithdebinfo"
+
+[target.win-64.tasks.build-release]
+description = "Configure + build BambuStudio Release into build/release. Mem-aware parallelism."
+cmd = "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/pixi/windows/build.ps1 release"
+
+[target.win-64.tasks.bambu-studio]
+description = "Launch build/relwithdebinfo/src/bambu-studio.exe. Args pass through."
+cmd = "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/pixi/windows/run.ps1"
+
+[target.win-64.tasks.bambu-studio-release]
+description = "Launch build/release/src/bambu-studio.exe. Args pass through."
+cmd = "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/pixi/windows/run.ps1"
+env = { BAMBU_BUILD_TYPE = "release" }
+
+# Windows distributable: cmake --install stages the payload, WiX wraps
+# it in an MSI. `pixi run dist` works cross-platform (AppImage on Linux,
+# DMG on macOS, MSI on Windows).
+
+[target.win-64.tasks.dist]
+description = "Stage Release payload + wrap into a Windows MSI installer (build/release/dist/BambuStudio-<ver>-x64.msi)."
+depends-on = ["build-release"]
+cmd = "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/pixi/windows/dist.ps1 release"

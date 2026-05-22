@@ -37,7 +37,6 @@ option(SLIC3R_PROFILE 			"Compile BambuStudio with an invasive Shiny profiler" 0
 option(SLIC3R_PCH               "Use precompiled headers" 1)
 option(SLIC3R_MSVC_COMPILE_PARALLEL "Compile on Visual Studio in parallel" 1)
 option(SLIC3R_MSVC_PDB          "Generate PDB files on MSVC in Release mode" 1)
-option(SLIC3R_PERL_XS           "Compile XS Perl module and enable Perl unit and integration tests" 0)
 option(SLIC3R_ASAN              "Enable ASan on Clang and GCC" 0)
 # If SLIC3R_FHS is 1 -> SLIC3R_DESKTOP_INTEGRATION is always 0, othrewise variable.
 CMAKE_DEPENDENT_OPTION(SLIC3R_DESKTOP_INTEGRATION "Allow performing desktop integration during runtime" 1 "NOT SLIC3R_FHS" 0)
@@ -66,7 +65,13 @@ if (APPLE)
     endif ()
     message(STATUS "CMAKE_OSX_DEPLOYMENT_TARGET: ${CMAKE_OSX_DEPLOYMENT_TARGET}")
 elseif (CMAKE_SYSTEM_NAME STREQUAL "Linux")
-    set(CMAKE_INSTALL_RPATH "$ORIGIN")
+    # appimage.sh ships the build-tree binary directly (no `make install`), so
+    # apply the install RPATH at build time and cover both bin/ (../lib) and
+    # lib/ (./) lookups. USE_ORIGIN keeps CMake from also prepending the build
+    # host's $CONDA_PREFIX/lib as an absolute path.
+    set(CMAKE_BUILD_WITH_INSTALL_RPATH TRUE)
+    set(CMAKE_BUILD_RPATH_USE_ORIGIN TRUE)
+    set(CMAKE_INSTALL_RPATH "$ORIGIN;$ORIGIN/../lib")
 elseif (MSVC)
         message(STATUS "CMAKE_GENERATOR_PLATFORM is ${CMAKE_GENERATOR_PLATFORM} ")
         message(STATUS "CMAKE_SYSTEM_PROCESSOR is ${CMAKE_SYSTEM_PROCESSOR} ")
@@ -74,16 +79,6 @@ elseif (MSVC)
             message(STATUS " is cross compile set to true.............")
             set(IS_CROSS_COMPILE TRUE)
         endif ()
-endif ()
-
-# Proposal for C++ unit tests and sandboxes
-option(SLIC3R_BUILD_SANDBOXES   "Build development sandboxes" OFF)
-option(SLIC3R_BUILD_TESTS       "Build unit tests" OFF)
-
-if (IS_CROSS_COMPILE)
-    message("Detected cross compilation setup. Tests and encoding checks will be forcedly disabled!")
-    set(SLIC3R_PERL_XS OFF CACHE BOOL "" FORCE)
-    set(SLIC3R_BUILD_TESTS OFF CACHE BOOL "" FORCE)
 endif ()
 
 # Print out the SLIC3R_* cache options
@@ -121,8 +116,11 @@ if (MSVC)
     endif ()
     # /bigobj (Increase Number of Sections in .Obj file)
     # error C3859: virtual memory range for PCH exceeded; please recompile with a command line option of '-Zm90' or greater
-    # Generate symbols at every build target, even for the release.
-    add_compile_options(-bigobj -Zm520 /Zi)
+    # Debug info format (/Zi vs /Z7) and the matching /FS serializer are
+    # delegated to CMake's CMAKE_MSVC_DEBUG_INFORMATION_FORMAT abstraction
+    # (default ProgramDatabase = /Zi /FS, matches old behavior; pixi/Ninja
+    # presets flip to Embedded = /Z7 so sccache can cache cl.exe outputs).
+    add_compile_options(-bigobj -Zm520)
     # Disable STL4007: Many result_type typedefs and all argument_type, first_argument_type, and second_argument_type typedefs are deprecated in C++17.
     #FIXME Remove this line after eigen library adapts to the new C++17 adaptor rules.
     add_compile_options(-D_SILENCE_CXX17_ADAPTOR_TYPEDEFS_DEPRECATION_WARNING)
@@ -183,6 +181,15 @@ endif()
 # To be able to link libslic3r with the Perl XS module.
 # Once we get rid of Perl and libslic3r is linked statically, we can get rid of -fPIC
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+
+# When building under a pixi (conda-forge) env on Windows, FFmpeg/cairo/glib pull
+# bare-name .lib refs (iconv.lib, lzma.lib, ...) into the link line via pkg-config.
+# Add the conda-forge lib dir to every target's linker search path so link.exe
+# can resolve them. CMAKE_EXE_LINKER_FLAGS_INIT only seeds first-time configures
+# and the env LIB doesn't propagate through MSBuild's .vcxproj generation.
+if(WIN32 AND DEFINED ENV{CONDA_PREFIX} AND IS_DIRECTORY "$ENV{CONDA_PREFIX}/Library/lib")
+    link_directories(BEFORE "$ENV{CONDA_PREFIX}/Library/lib")
+endif()
 
 # WIN10SDK_PATH is used to point CMake to the WIN10 SDK installation directory.
 # We pick it from environment if it is not defined in another way
@@ -337,7 +344,11 @@ include_directories(${LIBDIR_BIN}/platform)
 include_directories(${LIBDIR}/libigl)
 
 if(WIN32)
-    add_definitions(-D_USE_MATH_DEFINES -D_WIN32 -D_CRT_SECURE_NO_WARNINGS -D_SCL_SECURE_NO_WARNINGS)
+    # NOMINMAX / WIN32_LEAN_AND_MEAN guard <windows.h>'s `min` / `max` macros from
+    # clobbering std::max etc. The PCH (pchheader.hpp) sets these too, but TUs
+    # that include <windows.h> with SLIC3R_PCH=OFF (e.g. the Ninja+sccache flow)
+    # need them globally.
+    add_definitions(-D_USE_MATH_DEFINES -D_WIN32 -D_CRT_SECURE_NO_WARNINGS -D_SCL_SECURE_NO_WARNINGS -DNOMINMAX -DWIN32_LEAN_AND_MEAN)
     if(MSVC)
         # BOOST_ALL_NO_LIB: Avoid the automatic linking of Boost libraries on Windows. Rather rely on explicit linking.
         add_definitions(-DBOOST_ALL_NO_LIB -DBOOST_USE_WINAPI_VERSION=0x602 -DBOOST_SYSTEM_USE_UTF8 )
@@ -383,7 +394,7 @@ endif()
 # boost::process was introduced first in version 1.64.0,
 # boost::beast::detail::base64 was introduced first in version 1.66.0
 set(MINIMUM_BOOST_VERSION "1.83.0")
-set(_boost_components "system;filesystem;thread;log;locale;regex;chrono;atomic;date_time;iostreams")
+set(_boost_components "filesystem;thread;log;locale;regex;chrono;atomic;date_time;iostreams")
 find_package(Boost ${MINIMUM_BOOST_VERSION} REQUIRED COMPONENTS ${_boost_components})
 
 add_library(boost_libs INTERFACE)
@@ -395,7 +406,11 @@ if (APPLE)
 endif()
 
 if(NOT SLIC3R_STATIC)
-    target_compile_definitions(boost_headeronly INTERFACE BOOST_LOG_DYN_LINK)
+    # Apply globally so every translation unit (including libslic3r_cgal,
+    # imgui patches) sees the same `v2_mt_posix` namespace as conda-forge's
+    # libboost_log.so. INTERFACE on boost_headeronly was insufficient because
+    # libslic3r_cgal doesn't link to it.
+    add_compile_definitions(BOOST_LOG_DYN_LINK)
 endif()
 
 function(slic3r_remap_configs targets from_Cfg to_Cfg)
@@ -404,15 +419,22 @@ function(slic3r_remap_configs targets from_Cfg to_Cfg)
 
         foreach(tgt ${targets})
             if(TARGET ${tgt})
+                # Modern conda-forge / vcpkg ship some imported targets (e.g.
+                # IlmBase::Half, Blosc::blosc) as ALIAS, which set_target_properties
+                # rejects. Resolve to the underlying real target when present.
+                get_target_property(_aliased ${tgt} ALIASED_TARGET)
+                if(_aliased)
+                    set(tgt ${_aliased})
+                endif()
                 set_target_properties(${tgt} PROPERTIES MAP_IMPORTED_CONFIG_${from_CFG} ${to_Cfg})
             endif()
         endforeach()
     endif()
 endfunction()
 
-if(TARGET Boost::system)
-    message(STATUS "Boost::boost exists")
-    target_link_libraries(boost_headeronly INTERFACE Boost::boost)
+if(TARGET Boost::headers)
+    message(STATUS "Boost::headers exists")
+    target_link_libraries(boost_headeronly INTERFACE Boost::headers)
 
     # Only from cmake 3.12
     # list(TRANSFORM _boost_components PREPEND Boost:: OUTPUT_VARIABLE _boost_targets)
@@ -449,11 +471,11 @@ find_package(TBB REQUIRED)
 # add_definitions(-DTBB_USE_CAPTURED_EXCEPTION=0)
 
 find_package(OpenSSL REQUIRED)
-if (APPLE)
-find_package(CURL CONFIG REQUIRED)
-else()
+# CMake's FindCURL module covers every dep source we use (conda-forge,
+# vcpkg, system, deps/ ExternalProject). The APPLE branch previously
+# required CONFIG mode, which conda-forge's libcurl doesn't ship
+# (pkg-config only) — module mode is the more portable default.
 find_package(CURL REQUIRED)
-endif()
 
 add_library(libcurl INTERFACE)
 target_link_libraries(libcurl INTERFACE CURL::libcurl)
@@ -606,26 +628,6 @@ endif ()
 
 set(TOP_LEVEL_PROJECT_DIR ${PROJECT_SOURCE_DIR})
 function(bambustudio_copy_dlls target config postfix output_dlls)
-    if ("${CMAKE_SIZEOF_VOID_P}" STREQUAL "8")
-        set(_bits 64)
-    elseif ("${CMAKE_SIZEOF_VOID_P}" STREQUAL "4")
-        set(_bits 32)
-    endif ()
-
-    if ((CMAKE_SYSTEM_PROCESSOR MATCHES "^(ARM64|aarch64)$") OR (CMAKE_GENERATOR_PLATFORM STREQUAL "ARM64"))
-        set(_gmpdll win_arm64/gmp-10.dll)
-        set(_mpfrdll win_arm64/mpfr-6.dll)
-        set(output_gmpdll gmp-10.dll)
-        set(output_mpfrdll mpfr-6.dll)
-        set(_webviewloaderdll win_arm64/WebView2Loader.dll)
-    else ()
-        set(_gmpdll win${_bits}/libgmp-10.dll)
-        set(_mpfrdll win${_bits}/libmpfr-4.dll)
-        set(output_gmpdll libgmp-10.dll)
-        set(output_mpfrdll libmpfr-4.dll)
-        set(_webviewloaderdll win${_bits}/WebView2Loader.dll)
-    endif ()
-
     get_property(_is_multi GLOBAL PROPERTY GENERATOR_IS_MULTI_CONFIG)
     get_target_property(_alt_out_dir ${target} RUNTIME_OUTPUT_DIRECTORY)
 
@@ -640,10 +642,26 @@ function(bambustudio_copy_dlls target config postfix output_dlls)
         message ("set out_dir to CMAKE_CURRENT_BINARY_DIR: ${_out_dir}")
     endif ()
 
-    file(COPY ${TOP_LEVEL_PROJECT_DIR}/deps/GMP/gmp/lib/${_gmpdll}
-            ${TOP_LEVEL_PROJECT_DIR}/deps/MPFR/mpfr/lib/${_mpfrdll}
-            ${TOP_LEVEL_PROJECT_DIR}/deps/WebView2/lib/${_webviewloaderdll}
-        DESTINATION ${_out_dir})
+    # GMP/MPFR formerly vendored under deps/{GMP,MPFR}/lib/{win64,win_arm64}/;
+    # since the pixi migration they come from conda-forge under
+    # $CONDA_PREFIX/Library/bin/ (= ${CMAKE_PREFIX_PATH}/bin on Windows). Glob
+    # for tolerance of conda-forge naming variants (libgmp-10.dll vs gmp-10.dll,
+    # libmpfr-N.dll across mpfr ABI bumps).
+    file(GLOB _gmp_dll  "${CMAKE_PREFIX_PATH}/bin/libgmp-*.dll" "${CMAKE_PREFIX_PATH}/bin/gmp-*.dll")
+    file(GLOB _mpfr_dll "${CMAKE_PREFIX_PATH}/bin/libmpfr-*.dll" "${CMAKE_PREFIX_PATH}/bin/mpfr-*.dll")
+    if (NOT _gmp_dll OR NOT _mpfr_dll)
+        message(FATAL_ERROR "GMP/MPFR DLLs not found under ${CMAKE_PREFIX_PATH}/bin/; check pixi env")
+    endif ()
+    list(GET _gmp_dll  0 _gmp_dll)
+    list(GET _mpfr_dll 0 _mpfr_dll)
+    get_filename_component(output_gmpdll  "${_gmp_dll}"  NAME)
+    get_filename_component(output_mpfrdll "${_mpfr_dll}" NAME)
+    file(COPY ${_gmp_dll} ${_mpfr_dll} DESTINATION ${_out_dir})
+
+    # WebView2 SDK installed by scripts/pixi/windows/setup-webview2.ps1 (Microsoft
+    # NuGet, no conda-forge package). wxWidgets-edge links against the import
+    # lib; the runtime DLL needs to sit next to bambu-studio.exe.
+    file(COPY ${CMAKE_PREFIX_PATH}/bin/WebView2Loader.dll DESTINATION ${_out_dir})
 
     file(COPY ${CMAKE_PREFIX_PATH}/bin/occt/TKBO.dll
             ${CMAKE_PREFIX_PATH}/bin/occt/TKBRep.dll
@@ -725,47 +743,35 @@ function(bambustudio_copy_sos target config postfix output_sos)
     set(_out_dir "${CMAKE_CURRENT_BINARY_DIR}")
     message ("set out_dir to CMAKE_CURRENT_BINARY_DIR: ${_out_dir}")
 
+    # Locate FFmpeg shared libs version-agnostically (each SO ships with
+    # FFmpeg-version-specific micro suffixes that drift across releases).
+    set(_ffmpeg_search_dirs "")
     if (EXISTS "/usr/lib/aarch64-linux-gnu/libavcodec.so")
-        file(COPY /usr/lib/aarch64-linux-gnu/libavcodec.so
-                  /usr/lib/aarch64-linux-gnu/libavcodec.so.61
-                  /usr/lib/aarch64-linux-gnu/libavutil.so
-                  /usr/lib/aarch64-linux-gnu/libavutil.so.59
-                  /usr/lib/aarch64-linux-gnu/libswscale.so
-                  /usr/lib/aarch64-linux-gnu/libswscale.so.8
-                  /usr/lib/aarch64-linux-gnu/libswresample.so
-                  /usr/lib/aarch64-linux-gnu/libswresample.so.5
-             DESTINATION ${_out_dir})
-    else()
-        file(COPY ${CMAKE_PREFIX_PATH}/lib/libavcodec.so
-                  ${CMAKE_PREFIX_PATH}/lib/libavcodec.so.61
-                  ${CMAKE_PREFIX_PATH}/lib/libavcodec.so.61.3.100
-                  ${CMAKE_PREFIX_PATH}/lib/libavutil.so
-                  ${CMAKE_PREFIX_PATH}/lib/libavutil.so.59
-                  ${CMAKE_PREFIX_PATH}/lib/libavutil.so.59.8.100
-                  ${CMAKE_PREFIX_PATH}/lib/libswscale.so
-                  ${CMAKE_PREFIX_PATH}/lib/libswscale.so.8
-                  ${CMAKE_PREFIX_PATH}/lib/libswscale.so.8.1.100
-                  ${CMAKE_PREFIX_PATH}/lib/libswresample.so
-                  ${CMAKE_PREFIX_PATH}/lib/libswresample.so.5
-                  ${CMAKE_PREFIX_PATH}/lib/libswresample.so.5.1.100
-             DESTINATION ${_out_dir})
+        list(APPEND _ffmpeg_search_dirs "/usr/lib/aarch64-linux-gnu")
+    endif()
+    foreach(_p ${CMAKE_PREFIX_PATH})
+        list(APPEND _ffmpeg_search_dirs "${_p}/lib")
+    endforeach()
+
+    set(_ffmpeg_files "")
+    foreach(_dir ${_ffmpeg_search_dirs})
+        foreach(_lib avcodec avutil swscale swresample)
+            file(GLOB _matches "${_dir}/lib${_lib}.so*")
+            list(APPEND _ffmpeg_files ${_matches})
+        endforeach()
+    endforeach()
+    list(REMOVE_DUPLICATES _ffmpeg_files)
+
+    if (_ffmpeg_files)
+        file(COPY ${_ffmpeg_files} DESTINATION ${_out_dir})
     endif()
 
-    set(${output_dlls}
-        ${_out_dir}/libavcodec.so
-        ${_out_dir}/libavcodec.so.61
-        ${_out_dir}/libavcodec.so.61.3.100
-        ${_out_dir}/libavutil.so
-        ${_out_dir}/libavutil.so.59
-        ${_out_dir}/libavutil.so.59.8.100
-        ${_out_dir}/libswscale.so
-        ${_out_dir}/libswscale.so.8
-        ${_out_dir}/libswscale.so.8.1.100
-        ${_out_dir}/libswresample.so
-        ${_out_dir}/libswresample.so.5
-        ${_out_dir}/libswresample.so.5.1.100
-        PARENT_SCOPE
-    )
+    set(_copied "")
+    foreach(_src ${_ffmpeg_files})
+        get_filename_component(_name "${_src}" NAME)
+        list(APPEND _copied "${_out_dir}/${_name}")
+    endforeach()
+    set(${output_sos} ${_copied} PARENT_SCOPE)
 endfunction()
 
 # libslic3r, BambuStudio GUI and the BambuStudio executable.
@@ -773,26 +779,6 @@ add_subdirectory(src)
 set_property(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR} PROPERTY VS_STARTUP_PROJECT BambuStudio_app_gui)
 
 add_dependencies(gettext_make_pot hintsToPot)
-
-# Perl bindings, currently only used for the unit / integration tests of libslic3r.
-# Also runs the unit / integration tests.
-#FIXME Port the tests into C++ to finally get rid of the Perl!
-if (SLIC3R_PERL_XS)
-    add_subdirectory(xs)
-endif ()
-
-if(SLIC3R_BUILD_SANDBOXES)
-    add_subdirectory(sandboxes)
-endif()
-
-if(SLIC3R_BUILD_TESTS)
-    add_subdirectory(tests)
-endif()
-
-if (NOT WIN32 AND NOT APPLE)
-    set(SLIC3R_APP_CMD "bambu-studio")
-    configure_file(${LIBDIR}/platform/unix/build_appimage.sh.in ${CMAKE_CURRENT_BINARY_DIR}/build_appimage.sh @ONLY)
-endif()
 
 option(BUILD_BBS_TEST_TOOLS          "Build bbs test tools" OFF)
 if(BUILD_BBS_TEST_TOOLS)
@@ -802,7 +788,7 @@ endif()
 
 # Resources install target, configure fhs.hpp on UNIX
 if (WIN32)
-    install(DIRECTORY "${SLIC3R_RESOURCES_DIR}/" DESTINATION "${CMAKE_INSTALL_PREFIX}/resources")
+    install(DIRECTORY "${SLIC3R_RESOURCES_DIR}/" DESTINATION "resources")
 elseif (SLIC3R_FHS)
     # CMAKE_INSTALL_FULL_DATAROOTDIR: read-only architecture-independent data root (share)
     set(SLIC3R_FHS_RESOURCES "${CMAKE_INSTALL_FULL_DATAROOTDIR}/BambuStudio")

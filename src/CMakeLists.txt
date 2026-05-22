@@ -125,10 +125,13 @@ if (NOT WIN32 AND NOT APPLE)
     # Binary name on unix like systems (Linux, Unix)
     set_target_properties(BambuStudio PROPERTIES OUTPUT_NAME "bambu-studio")
     set(SLIC3R_APP_CMD "bambu-studio")
-    configure_file(${CMAKE_CURRENT_SOURCE_DIR}/platform/unix/BuildLinuxImage.sh.in ${CMAKE_CURRENT_BINARY_DIR}/BuildLinuxImage.sh @ONLY)
 endif ()
 
-target_link_libraries(BambuStudio libslic3r cereal)
+# boost_libs first: imgui inlines boost/log calls into its static lib, so
+# Boost::log must come AFTER on the link line. With static archives the linker
+# resolves left-to-right, so put boost_libs at the end via --as-needed flags
+# (or rely on transitive inclusion).
+target_link_libraries(BambuStudio libslic3r libslic3r_cgal mcut cereal::cereal boost_libs Boost::log)
 if (APPLE)
 #    add_compile_options(-stdlib=libc++)
 #    add_definitions(-DBOOST_THREAD_DONT_USE_CHRONO -DBOOST_NO_CXX11_RVALUE_REFERENCES -DBOOST_THREAD_USES_MOVE)
@@ -218,6 +221,18 @@ if (WIN32)
             COMMENT "Symlinking the resources directory into the build tree"
             VERBATIM
         )
+
+        # Single-config (Ninja): drop the legacy DLL set next to the
+        # binary so build/release/src/bambu-studio.exe runs without the
+        # pixi env on PATH. The multi-config branch above only fires
+        # under VS Generator. The MSI gets a wider DLL set via dist.ps1.
+        if ("${CMAKE_BUILD_TYPE}" STREQUAL "Debug")
+            bambustudio_copy_dlls(BambuStudioDllsCopy "Debug" "d" output_dlls_Debug)
+        elseif ("${CMAKE_BUILD_TYPE}" STREQUAL "RelWithDebInfo")
+            bambustudio_copy_dlls(BambuStudioDllsCopy "RelWithDebInfo" "" output_dlls_RelWithDebInfo)
+        else ()
+            bambustudio_copy_dlls(BambuStudioDllsCopy "Release" "" output_dlls_Release)
+        endif ()
     endif ()
 
 
@@ -288,11 +303,11 @@ endif()
 message(STATUS "libslic3r-CMAKE_BUILD_TYPE: ${build_type}")
 message(STATUS "CMAKE_CURRENT_BINARY_DIR: ${CMAKE_CURRENT_BINARY_DIR}")
 if (WIN32)
-    install(TARGETS BambuStudio RUNTIME DESTINATION "${CMAKE_INSTALL_PREFIX}")
+    install(TARGETS BambuStudio RUNTIME DESTINATION ".")
     if (MSVC)
-        install(TARGETS BambuStudio_app_gui RUNTIME DESTINATION "${CMAKE_INSTALL_PREFIX}")
+        install(TARGETS BambuStudio_app_gui RUNTIME DESTINATION ".")
     endif ()
-    install(FILES ${output_dlls_${build_type}} DESTINATION "${CMAKE_INSTALL_PREFIX}")
+    install(FILES ${output_dlls_${build_type}} DESTINATION ".")
 else ()
     if (APPLE)
     else()
